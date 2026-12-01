@@ -1,0 +1,21 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scene/character/character.tscn" id="1_character"]
+[ext_resource type="Script" path="res://script/character/player.gd" id="2_player"]
+[ext_resource type="PackedScene" path="res://scene/fsm/state_machine.tscn" id="3_state_machine"]
+[ext_resource type="PackedScene" path="res://scene/fsm/state.tscn" id="4_state"]
+[ext_resource type="Script" path="res://script/character/player_states/idle_state.gd" id="5_idle"]
+[ext_resource type="Script" path="res://script/character/player_states/move_state.gd" id="6_move"]
+
+[node name="Player" instance=ExtResource("1_character")]
+modulate = Color(0.55, 0.82, 1, 1)
+script = ExtResource("2_player")
+
+[node name="StateMachine" parent="." instance=ExtResource("3_state_machine")]
+initial_state = &"Idle"
+
+[node name="Idle" parent="StateMachine" instance=ExtResource("4_state")]
+script = ExtResource("5_idle")
+
+[node name="Move" parent="StateMachine" instance=ExtResource("4_state")]
+script = ExtResource("6_move")
