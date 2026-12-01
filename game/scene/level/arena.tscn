@@ -1,13 +1,15 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://scene/character/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://script/level/arena.gd" id="2_arena"]
+[ext_resource type="Script" path="res://script/level/grid_navigation.gd" id="3_navigation"]
+[ext_resource type="Script" path="res://script/level/arena_hud.gd" id="4_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_horizontal"]
-size = Vector2(1760, 40)
+size = Vector2(2040, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_vertical"]
-size = Vector2(40, 880)
+size = Vector2(40, 1200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_obstacle"]
 size = Vector2(220, 48)
@@ -20,54 +22,54 @@ script = ExtResource("2_arena")
 
 [node name="Background" type="Polygon2D" parent="."]
 color = Color(0.055, 0.1, 0.17, 1)
-polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
+polygon = PackedVector2Array(0, 0, 2040, 0, 2040, 1200, 0, 1200)
 
 [node name="Floor" type="Polygon2D" parent="."]
 color = Color(0.14, 0.23, 0.31, 1)
-polygon = PackedVector2Array(120, 120, 1800, 120, 1800, 960, 120, 960)
+polygon = PackedVector2Array(60, 60, 1980, 60, 1980, 1140, 60, 1140)
 
 [node name="TopWall" type="StaticBody2D" parent="."]
-position = Vector2(960, 100)
+position = Vector2(1020, -20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall"]
 shape = SubResource("RectangleShape2D_wall_horizontal")
 
 [node name="Visual" type="Polygon2D" parent="TopWall"]
 color = Color(0.36, 0.49, 0.58, 1)
-polygon = PackedVector2Array(-880, -20, 880, -20, 880, 20, -880, 20)
+polygon = PackedVector2Array(-1020, -20, 1020, -20, 1020, 20, -1020, 20)
 
 [node name="BottomWall" type="StaticBody2D" parent="."]
-position = Vector2(960, 980)
+position = Vector2(1020, 1220)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall"]
 shape = SubResource("RectangleShape2D_wall_horizontal")
 
 [node name="Visual" type="Polygon2D" parent="BottomWall"]
 color = Color(0.36, 0.49, 0.58, 1)
-polygon = PackedVector2Array(-880, -20, 880, -20, 880, 20, -880, 20)
+polygon = PackedVector2Array(-1020, -20, 1020, -20, 1020, 20, -1020, 20)
 
 [node name="LeftWall" type="StaticBody2D" parent="."]
-position = Vector2(100, 540)
+position = Vector2(-20, 600)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
 shape = SubResource("RectangleShape2D_wall_vertical")
 
 [node name="Visual" type="Polygon2D" parent="LeftWall"]
 color = Color(0.36, 0.49, 0.58, 1)
-polygon = PackedVector2Array(-20, -440, 20, -440, 20, 440, -20, 440)
+polygon = PackedVector2Array(-20, -600, 20, -600, 20, 600, -20, 600)
 
 [node name="RightWall" type="StaticBody2D" parent="."]
-position = Vector2(1820, 540)
+position = Vector2(2060, 600)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
 shape = SubResource("RectangleShape2D_wall_vertical")
 
 [node name="Visual" type="Polygon2D" parent="RightWall"]
 color = Color(0.36, 0.49, 0.58, 1)
-polygon = PackedVector2Array(-20, -440, 20, -440, 20, 440, -20, 440)
+polygon = PackedVector2Array(-20, -600, 20, -600, 20, 600, -20, 600)
 
 [node name="ObstacleNorthwest" type="StaticBody2D" parent="."]
-position = Vector2(620, 410)
+position = Vector2(630, 390)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ObstacleNorthwest"]
 shape = SubResource("RectangleShape2D_obstacle")
@@ -77,7 +79,7 @@ color = Color(0.26, 0.38, 0.47, 1)
 polygon = PackedVector2Array(-110, -24, 110, -24, 110, 24, -110, 24)
 
 [node name="ObstacleSoutheast" type="StaticBody2D" parent="."]
-position = Vector2(1300, 670)
+position = Vector2(1350, 690)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ObstacleSoutheast"]
 shape = SubResource("RectangleShape2D_obstacle")
@@ -101,19 +103,96 @@ position = Vector2(0, -20)
 color = Color(0.36, 0.82, 0.88, 1)
 polygon = PackedVector2Array(-32, -22, 32, -22, 32, 12, -32, 12)
 
+[node name="Navigation" type="Node2D" parent="."]
+script = ExtResource("3_navigation")
+
 [node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector2(960, 540)
+position = Vector2(1020, 600)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("4_hud")
 
 [node name="Instructions" type="Label" parent="CanvasLayer"]
 offset_left = 32.0
 offset_top = 24.0
-offset_right = 680.0
+offset_right = 780.0
 offset_bottom = 64.0
 theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
 theme_override_font_sizes/font_size = 22
-text = "WASD 移动    Esc 返回欢迎界面"
+text = "WASD 移动    空格射击    Enter 切换武器    Q 切换物品    F 使用物品    E 抽奖    Esc 暂停/继续"
+
+[node name="WeaponLabel" type="Label" parent="CanvasLayer"]
+offset_left = 32.0
+offset_top = 72.0
+offset_right = 760.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.95, 0.86, 0.54, 1)
+theme_override_font_sizes/font_size = 20
+text = "武器槽位："
+
+[node name="BackpackLabel" type="Label" parent="CanvasLayer"]
+offset_left = 32.0
+offset_top = 120.0
+offset_right = 760.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0.72, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "背包："
+
+[node name="HealthLabel" type="Label" parent="CanvasLayer"]
+offset_left = 32.0
+offset_top = 168.0
+offset_right = 400.0
+offset_bottom = 208.0
+theme_override_colors/font_color = Color(1, 0.58, 0.52, 1)
+theme_override_font_sizes/font_size = 20
+text = "生命：100 / 100"
+
+[node name="WaveLabel" type="Label" parent="CanvasLayer"]
+offset_left = 32.0
+offset_top = 216.0
+offset_right = 720.0
+offset_bottom = 256.0
+theme_override_colors/font_color = Color(0.92, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "第 1 波    剩余敌人：4"
+
+[node name="KillsLabel" type="Label" parent="CanvasLayer"]
+offset_left = 32.0
+offset_top = 264.0
+offset_right = 320.0
+offset_bottom = 304.0
+theme_override_colors/font_color = Color(0.82, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 20
+text = "击杀：0"
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+offset_left = 32.0
+offset_top = 312.0
+offset_right = 320.0
+offset_bottom = 352.0
+theme_override_colors/font_color = Color(0.98, 0.83, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+text = "分数：0"
+
+[node name="InteractionLabel" type="Label" parent="CanvasLayer"]
+offset_left = 32.0
+offset_top = 360.0
+offset_right = 760.0
+offset_bottom = 400.0
+theme_override_colors/font_color = Color(0.6, 0.9, 0.98, 1)
+theme_override_font_sizes/font_size = 20
+text = "抽奖机：靠近后按 E（雪晶 0 / 3）"
+
+[node name="FeedbackLabel" type="Label" parent="CanvasLayer"]
+offset_left = 32.0
+offset_top = 408.0
+offset_right = 760.0
+offset_bottom = 448.0
+theme_override_colors/font_color = Color(1, 0.88, 0.54, 1)
+theme_override_font_sizes/font_size = 20
+text = ""
 
 [node name="LotteryMachineLabel" type="Label" parent="CanvasLayer"]
 offset_left = 1480.0
@@ -121,5 +200,110 @@ offset_top = 305.0
 offset_right = 1610.0
 offset_bottom = 340.0
 theme_override_colors/font_color = Color(0.86, 0.8, 1, 1)
-text = "抽奖机占位"
+text = "雪晶抽奖机"
 horizontal_alignment = 1
+
+[node name="PausePanel" type="ColorRect" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.03, 0.06, 0.78)
+
+[node name="PauseDialog" type="PanelContainer" parent="CanvasLayer/PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -190.0
+offset_right = 230.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PausePanel/PauseDialog"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="CanvasLayer/PausePanel/PauseDialog/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "游戏暂停"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="CanvasLayer/PausePanel/PauseDialog/VBoxContainer"]
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "继续游戏"
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/PausePanel/PauseDialog/VBoxContainer"]
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "重新开始"
+
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/PausePanel/PauseDialog/VBoxContainer"]
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "返回主菜单"
+
+[node name="GameOverPanel" type="ColorRect" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.015, 0.025, 0.82)
+
+[node name="GameOverDialog" type="PanelContainer" parent="CanvasLayer/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -170.0
+offset_right = 250.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GameOverPanel/GameOverDialog"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="CanvasLayer/GameOverPanel/GameOverDialog/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.68, 1)
+theme_override_font_sizes/font_size = 32
+text = "游戏结束"
+horizontal_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="CanvasLayer/GameOverPanel/GameOverDialog/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "到达第 1 波\n击败雪人：0    得分：0"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/GameOverPanel/GameOverDialog/VBoxContainer"]
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "重新开始"
+
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/GameOverPanel/GameOverDialog/VBoxContainer"]
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "返回主菜单"
